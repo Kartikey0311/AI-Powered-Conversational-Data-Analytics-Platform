@@ -27,3 +27,4 @@ def health_check() :
 @app.post("/chat")
 def chat(request : ChatRequest):
     return process_chat(request.question)
+

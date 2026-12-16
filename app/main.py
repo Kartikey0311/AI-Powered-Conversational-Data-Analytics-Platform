@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI , UploadFile , File , HTTPException 
+from app.services.dataset_service import upload_dataset
 from pydantic import BaseModel , Field
 from app.services.chat_service import process_chat
 
@@ -28,3 +29,14 @@ def health_check() :
 def chat(request : ChatRequest):
     return process_chat(request.question)
 
+@app.post("/upload")
+async def upload_csv(file: UploadFile = File(...)):
+    try:
+        result = await upload_dataset(file)
+        return result
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )

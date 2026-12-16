@@ -36,3 +36,12 @@ async def upload_dataset(file : UploadFile):
 
     file_path = UPLOADED_DIR / f"{dataset_id}.csv"
     file_path.write_bytes(content)
+
+    return {
+    "message": "Dataset uploaded successfully",
+    "dataset_id": dataset_id,
+    "filename": file.filename,
+    "rows": len(df),
+    "columns_count": len(df.columns),
+    "columns": df.columns.tolist()
+}
